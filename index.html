@@ -192,7 +192,7 @@ footer a{color:inherit}
   <div class="home">
     <button class="go" data-go="unb" type="button"><span class="ic">▦</span><div class="k">PAINEL DE ANÁLISE</div><div class="t">Recursos da UnB</div><div class="d">UO 26393 – pessoal, encargos e benefícios dos servidores da UnB lotados no HUB. Dotação, empenho, liquidação e pagamento por ano, mês, ação e fonte de recursos.</div><span class="ar">→</span></button>
     <button class="go" data-go="ebserh" type="button"><span class="ic">✚</span><div class="k">PAINEL DE ANÁLISE</div><div class="t">Recursos da EBSERH</div><div class="d">UG 155009 – custeio e investimento do hospital: terceirizados, insumos, serviços, obras e equipamentos, com recursos do SUS, REHUF e emendas parlamentares.</div><span class="ar">→</span></button>
-    <button class="go small" data-go="contexto" type="button"><span class="ic">◈</span><div class="k">CONFERÊNCIA</div><div class="t">Relatórios de Gestão e produção</div><div class="d">Comparação com os Relatórios de Gestão da UnB, TEDs de ensino e pesquisa e HUB em números 2025.</div><span class="ar">→</span></button>
+    <button class="go small" data-go="contexto" type="button"><span class="ic">◈</span><div class="k">CONFERÊNCIA</div><div class="t">Relatórios de Gestão e produção</div><div class="d">Conferência com os Relatórios de Gestão da UnB e do HUB, TEDs de ensino e pesquisa e a produção do hospital de 2022 a 2025.</div><span class="ar">→</span></button>
     <button class="go small" data-go="fontes" type="button"><span class="ic">≡</span><div class="k">METODOLOGIA</div><div class="t">Fontes e método</div><div class="d">De onde vêm os dados, como foram tratados e como cada indicador é calculado.</div><span class="ar">→</span></button>
   </div>
   <div class="dois">
@@ -325,7 +325,7 @@ footer a{color:inherit}
   </div>
 </section>
 <section id="t-contexto" role="tabpanel" hidden>
-  <div class="sechead"><div><h2>Relatórios de Gestão e produção do HUB</h2><p>Conferência dos dados com os Relatórios de Gestão da UnB</p></div></div>
+  <div class="sechead"><div><h2>Relatórios de Gestão e produção do HUB</h2><p>Conferência dos dados com os Relatórios de Gestão da UnB e do HUB</p></div></div>
 
 <div class="grid g2">
   <div class="card"><h3>Relatório de Gestão × SIOP – UO 26393</h3><p class="cs">R$ milhões · RG = Relatório de Gestão da UnB · n/i = não informado</p>
@@ -335,18 +335,27 @@ footer a{color:inherit}
     <ul class="notes">
       <li>Desde 2013 o HUB é administrado pela <b>EBSERH</b> (UO 26443), que custeia o funcionamento do hospital (insumos, contratos, investimentos). A UO 26393 da UnB cobre <b>pessoal, encargos e benefícios</b> dos servidores da UnB lotados no HUB. Por isso não há investimento nesta unidade.</li>
       <li>Além da folha, o MEC repassa ao HUB <b>destaques (TED)</b> para ensino e pesquisa (bolsas de residentes): R$ 17,8 mi em 2022 (+ R$ 5,0 mi do FNS), R$ 18,4 mi em 2023, R$ 19,5 mi em 2024 e R$ 19,9 mi em 2025.</li>
-      <li>Nenhuma despesa do período veio de <b>emenda parlamentar</b>.</li>
+      <li>Na UO 26393 (UnB), nenhuma despesa do período veio de <b>emenda parlamentar</b>. Na filial EBSERH, as emendas cresceram de R$ 10,4 mi em 2022 para R$ 34,3 mi em 2025.</li>
       <li><b>Taxa de execução</b> = liquidado ÷ dotação atualizada. A diferença entre liquidado e pago vira restos a pagar, pagos no ano seguinte.</li>
       <li><b>Custo médio por servidor</b> = liquidado da ação 20TP (ativos civis) ÷ servidores efetivos ativos. Residentes não entram, porque recebem bolsa custeada por TED.</li>
       <li><b>2026</b> é ano parcial: SIOP extraído em 29/11/2026, Portal até nov/2026 e cadastro de servidores de set/2026.</li>
     </ul></div>
 </div>
 
-<div class="card" style="margin-top:14px"><h3>HUB em números 2025 – produção do hospital (contexto)</h3><p class="cs">Dados até setembro de 2025 · Relatório de Gestão Integrado UnB 2025, p. 91. A produção é financiada principalmente pela EBSERH/SUS; os servidores da UnB são parte da equipe.</p>
-  <div class="nums">
-    <div><b>240</b><span>leitos</span></div><div><b>12.913</b><span>internações</span></div><div><b>218.079</b><span>consultas</span></div><div><b>3.070</b><span>cirurgias</span></div>
-    <div><b>312</b><span>residentes (253 médicos + 59 multiprofissionais)</span></div><div><b>2.312</b><span>colaboradores, sendo 435 da UnB</span></div><div><b>R$ 120,6 mi</b><span>custeio do hospital (EBSERH)</span></div><div><b>R$ 120,6 mi</b><span>receita SUS</span></div>
-  </div></div>
+<div class="card" style="margin-top:14px"><h3>Produção do HUB – 2022 a 2025</h3><p class="cs">Relatórios de Gestão do HUB-UnB/EBSERH ("HUB em números"; em 2022, tabela "Dados de atendimentos", com consultas ambulatoriais + pronto atendimento)</p>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:12px">
+    <div><div class="cs" style="margin:0 0 2px">Internações</div><div class="chart" id="cP1"></div></div>
+    <div><div class="cs" style="margin:0 0 2px">Consultas</div><div class="chart" id="cP2"></div></div>
+    <div><div class="cs" style="margin:0 0 2px">Cirurgias</div><div class="chart" id="cP3"></div></div>
+    <div><div class="cs" style="margin:0 0 2px">Partos</div><div class="chart" id="cP4"></div></div>
+  </div>
+  <div class="tbl-wrap" style="max-height:none;margin-top:12px"><table id="tblProd"><thead></thead><tbody></tbody></table></div>
+  <p class="cs" style="margin-top:8px">Por que não calcular "custo por atendimento"? A folha dos cerca de 1.900 empregados CLT da EBSERH é paga pela sede e não aparece na unidade do HUB. Dividir só a despesa da UnB ou da filial pelo número de atendimentos subestimaria muito o custo real. Por isso a produção entra como contexto, e o indicador de custo usado no painel é o custo por servidor efetivo da UnB.</p>
+</div>
+<div class="card" style="margin-top:14px"><h3>Relatório de Gestão do HUB × Portal da Transparência – custeio e investimento</h3><p class="cs">R$ milhões · Portal = valor empenhado na UG 155009</p>
+  <div class="tbl-wrap" style="max-height:none"><table id="tblRGH"><thead></thead><tbody></tbody></table></div>
+  <p class="cs" style="margin-top:8px">2023 e 2025 conferem. Em 2024, o relatório traz valores menores que o Portal porque foi publicado em dezembro de 2024, antes do fechamento do exercício. Em 2022, o relatório informa recursos recebidos, e não empenho.</p>
+</div>
 
 </section>
 <section id="t-fontes" role="tabpanel" hidden>
@@ -405,7 +414,7 @@ opt($('fFonte'),[['*','Todas'],...FONTES.map(f=>[f,f])]);
 function syncSel(){$('fAno').value=st.ano;$('fAcao').value=st.acao;$('fCat').value=st.cat;$('fFonte').value=st.fonte;}
 ['fAno','fAcao','fCat','fFonte'].forEach((id,i)=>$(id).addEventListener('change',e=>{st[['ano','acao','cat','fonte'][i]]=e.target.value;render();}));
 $('reset').onclick=()=>{Object.assign(st,{ano:'2025',acao:'*',cat:'*',fonte:'*'});syncSel();render();};
-$('theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';render();if(cur==='ebserh')ebCharts();};
+$('theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';render();if(cur==='ebserh')ebCharts();if(cur==='contexto')prodCharts();};
 
 const fO=(r,ignoreAno)=>(ignoreAno||st.ano==='*'||r.ano==+st.ano)&&(st.acao==='*'||r.acao===st.acao)&&(st.cat==='*'||r.cat===st.cat)&&(st.fonte==='*'||r.fg===st.fonte);
 const fE=(r,ignoreAno)=>(ignoreAno||st.ano==='*'||r.ano==+st.ano)&&(st.acao==='*'||r.acao===st.acao)&&(st.cat==='*'||r.cat===st.cat);
@@ -460,7 +469,7 @@ function columns(host,{cats,series,fmtAxis,fmtVal,highlight,height=240}){
 }
 // line chart with crosshair
 function lines(host,{labels,series,fmtAxis,fmtVal,yDomain,height=240,tickEvery=1,endLabels=true,titles}){
-  host.textContent='';const W=host.clientWidth||500,H=height,m={t:12,r:endLabels?74:10,b:26,l:46};
+  host.textContent='';const W=host.clientWidth||500,H=height,m={t:12,r:endLabels?74:18,b:26,l:46};
   const svg=el('svg',{width:W,height:H,role:'img'},host);
   const vals=series.flatMap(s=>s.values).filter(v=>v!=null);
   let lo=yDomain?yDomain[0]:0,hi=yDomain?yDomain[1]:Math.max(...vals);const ticks=niceTicks(lo,hi);lo=ticks[0];hi=ticks[ticks.length-1];
@@ -685,19 +694,38 @@ function ebCharts(){
   eTable();
 }
 
+// ---------- produção (Relatórios de Gestão HUB) ----------
+const PROD=[
+ {ano:2022,leitos:null,int:10884,cons:236862,cir:3891,partos:1746,dial:14072,exames:1068808,resid:null,colab:null,fub:null},
+ {ano:2023,leitos:234,int:11764,cons:237997,cir:3596,partos:1697,dial:14212,exames:1068675,resid:'219 + 48',colab:2336,fub:'477 (RJU)'},
+ {ano:2024,leitos:240,int:12447,cons:203832,cir:2815,partos:1300,dial:11201,exames:965461,resid:'241 + 59',colab:2358,fub:'447 (RJU)'},
+ {ano:2025,leitos:240,int:15170,cons:255853,cir:3491,partos:1334,dial:12924,exames:993570,resid:'253 + 59',colab:2586,fub:'437 (FUB)'}];
+const RGH=[[2022,'112,1 (recebido)','23,5 (recebido)'],[2023,'115,5','16,8'],[2024,'128,6','9,2'],[2025,'137,3','34,5']];
+function prodCharts(){
+  const lab=PROD.map(p=>String(p.ano)),C=css('--unbm');
+  [['cP1','int'],['cP2','cons'],['cP3','cir'],['cP4','partos']].forEach(([id,k])=>lines($(id),{labels:lab,series:[{name:id,color:C,values:PROD.map(p=>p[k])}],fmtAxis:v=>v>=1000?(v%1000===0?nf0.format(v/1000):nf1.format(v/1000))+' mil':nf0.format(v),fmtVal:v=>nf0.format(v),height:150,endLabels:false,yDomain:[0,Math.max(...PROD.map(p=>p[k]))*1.1]}));
+  const t=$('tblProd');t.tHead.textContent='';const h=t.tHead.insertRow();
+  ['Ano','Leitos','Internações','Consultas','Cirurgias','Partos','Sessões de diálise','Exames complementares','Residentes (méd. + multi)','Colaboradores','Servidores públicos'].forEach((l,i)=>{const c=document.createElement('th');c.textContent=l;if(i)c.className='n';h.appendChild(c);});
+  const tb=t.tBodies[0];tb.textContent='';PROD.forEach(p=>{const r=tb.insertRow();[p.ano,p.leitos,p.int,p.cons,p.cir,p.partos,p.dial,p.exames,p.resid,p.colab,p.fub].forEach((v,i)=>{const c=r.insertCell();c.textContent=v==null?'n/i':(typeof v==='number'&&i?nf0.format(v):String(v));if(i)c.className='n';});});
+  const t2=$('tblRGH');t2.tHead.textContent='';const h2=t2.tHead.insertRow();
+  ['Ano','Custeio – relatório','Custeio – Portal','Investimento – relatório','Investimento – Portal'].forEach((l,i)=>{const c=document.createElement('th');c.textContent=l;if(i)c.className='n';h2.appendChild(c);});
+  const tb2=t2.tBodies[0];tb2.textContent='';RGH.forEach(([a,cu,iv])=>{const rr=EB.filter(r=>r.ano===a);const r=tb2.insertRow();
+    [a,cu,nf1.format(sum(rr.filter(x=>x.cat==='Custeio'),'emp')/1e6),iv,nf1.format(sum(rr.filter(x=>x.cat==='Investimento'),'emp')/1e6)].forEach((v,i)=>{const c=r.insertCell();c.textContent=String(v);if(i)c.className='n';});});
+}
+
 const TITLES={inicio:'Início',unb:'Recursos da UnB – UO 26393',ebserh:'Recursos da EBSERH – UG 155009',contexto:'Relatórios de Gestão e produção',fontes:'Fontes e método'};
 let cur='inicio';
 function showTab(t){if(!TITLES[t])t='inicio';cur=t;
   document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
   document.querySelectorAll('section[role=tabpanel]').forEach(x=>x.hidden=x.id!=='t-'+t);
   
-  if(t==='unb')render(); if(t==='ebserh')ebCharts();
+  if(t==='unb')render(); if(t==='ebserh')ebCharts(); if(t==='contexto')prodCharts();
   try{history.replaceState(null,'','#'+t);}catch(e){}
   window.scrollTo(0,0);}
 document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
 rgTable();render();showTab((location.hash||'').slice(1)||'inicio');
-let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(cur==='unb')charts();if(cur==='ebserh')ebCharts();},120);}).observe(document.querySelector('.wrap'));
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(cur==='unb')charts();if(cur==='ebserh')ebCharts();if(cur==='contexto')prodCharts();},120);}).observe(document.querySelector('.wrap'));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
 </script>
 </body>
