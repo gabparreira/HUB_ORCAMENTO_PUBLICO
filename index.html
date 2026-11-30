@@ -116,6 +116,27 @@ section[hidden]{display:none}
 .go .ic{background:#fff;color:var(--titulo);box-shadow:0 0 0 1px var(--vbd)}
 :root[data-theme="dark"] .go .ic{background:var(--surface)}
 .dois .card{background:var(--vcl);box-shadow:0 0 0 1.5px var(--vbd)}
+
+/* filtros e tabelas em azul-claro com borda verde */
+.filters{background:var(--vcl) !important;box-shadow:none !important;border:1.5px solid var(--vbd)}
+.filters select,.filters button{background:var(--surface)}
+.tbl-wrap{box-shadow:none !important;border:1.5px solid var(--vbd)}
+th{background:var(--navy2) !important;color:#fff !important;border-bottom:none !important}
+:root{--tg:#eef8f1;--tgh:#cdebd8;--tgs:#a9dcbc}
+:root[data-theme="dark"]{--tg:#13261b;--tgh:#1d3b29;--tgs:#255036}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--tg:#13261b;--tgh:#1d3b29;--tgs:#255036}}
+tbody td{background:var(--tg)}
+tbody tr:hover td{background:var(--tgh) !important}
+tbody tr.sel td{background:var(--tgs) !important}
+tbody tr{cursor:pointer}
+tfoot td{background:var(--tgh) !important;color:var(--titulo);border-top:1.5px solid var(--vbd) !important}
+.tabbar button[aria-pressed="true"]{background:var(--navy2) !important;border-color:var(--navy2) !important;color:#fff !important}
+/* medidor da taxa */
+.hero{background:var(--vcl) !important;box-shadow:0 0 0 1.5px var(--vbd) !important;text-align:center}
+.hero .lbl{font-weight:600;color:var(--titulo)}
+.gauge{display:flex;justify-content:center;margin-top:4px}
+.gauge svg text.gv{font-size:34px;font-weight:700;fill:var(--ink)}
+.gauge svg text.gs{font-size:11px;fill:var(--ink2)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:1280px;margin:0 auto;padding:24px 20px 48px}
@@ -162,7 +183,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px}
 th,td{padding:7px 10px;border-bottom:1px solid var(--grid);text-align:left;white-space:nowrap}
 th{position:sticky;top:0;background:var(--surface);color:var(--ink2);font-weight:600;cursor:pointer;user-select:none;z-index:1}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-tr:hover td{background:var(--hover)}
+
 tfoot td{font-weight:650;position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--axis)}
 td.wr{white-space:normal;min-width:200px;padding:7px 10px}
 .notes{font-size:13px;color:var(--ink2)}
@@ -186,9 +207,9 @@ footer a{color:inherit}
 </nav>
 <section id="t-inicio" role="tabpanel">
   <div class="home-h"><h1>PAINEL GESTÃO HUB</h1>
-    <p>Execução Orçamentária do Hospital Universitário de Brasília · 2022 a 2026<br>Macroprocesso 10 – Apoio às Atividades Finalísticas</p>
+    <p>Execução orçamentária do Hospital Universitário de Brasília · 2022 a 2026<br>Macroprocesso 10 – Apoio às Atividades Finalísticas</p>
     <p class="pergunta">COMO EVOLUIU A EXECUÇÃO DO ORÇAMENTO DO HUB ENTRE 2022 E 2026, E ONDE ESTÃO OS GARGALOS?</p></div>
-  <div class="hero-photo"><div class="txt"><b>Dois Orçamentos, um Hospital</b><span>Desde 2013 a EBSERH administra o HUB e paga o seu funcionamento; a UnB mantém os servidores próprios que trabalham no hospital.</span><span>O painel mostra as duas partes, com as mesmas cores para empenho, liquidação e pagamento.</span></div><div class="img" role="img" aria-label="Ilustração da entrada do Hospital Universitário de Brasília"><span class="credit">Ilustração: entrada do HUB</span></div></div>
+  <div class="hero-photo"><div class="txt"><b>Dois orçamentos, um hospital</b><span>Desde 2013 a EBSERH administra o HUB e paga o seu funcionamento; a UnB mantém os servidores próprios que trabalham no hospital.</span><span>O painel mostra as duas partes, com as mesmas cores para empenho, liquidação e pagamento.</span></div><div class="img" role="img" aria-label="Ilustração da entrada do Hospital Universitário de Brasília"><span class="credit">Ilustração: entrada do HUB</span></div></div>
   <div class="home">
     <button class="go" data-go="unb" type="button"><span class="ic">▦</span><div class="k">PAINEL DE ANÁLISE</div><div class="t">Recursos da UnB</div><div class="d">UO 26393 – pessoal, encargos e benefícios dos servidores da UnB lotados no HUB. Dotação, empenho, liquidação e pagamento por ano, mês, ação e fonte de recursos.</div><span class="ar">→</span></button>
     <button class="go" data-go="ebserh" type="button"><span class="ic">✚</span><div class="k">PAINEL DE ANÁLISE</div><div class="t">Recursos da EBSERH</div><div class="d">UG 155009 – custeio e investimento do hospital: terceirizados, insumos, serviços, obras e equipamentos, com recursos do SUS, REHUF e emendas parlamentares.</div><span class="ar">→</span></button>
@@ -221,7 +242,7 @@ footer a{color:inherit}
 
 <h2>Nível 1 · Visão executiva</h2>
 <div class="grid kpis">
-  <div class="card tile hero"><div class="lbl">Taxa de execução (liquidado ÷ dotação atualizada)</div><div class="val" id="kTaxa">–</div><div class="det" id="kTaxaDet"></div></div>
+  <div class="card tile hero"><div class="lbl">Taxa de execução (liquidado ÷ dotação atualizada)</div><div class="gauge" id="gTaxa"></div><div class="val" id="kTaxa" hidden>–</div><div class="det" id="kTaxaDet"></div></div>
   <div class="card tile acc" style="--c:var(--dot)"><div class="lbl">Dotação atualizada</div><div class="val" id="kDot">–</div><div class="det" id="kDotDet"></div></div>
   <div class="card tile acc" style="--c:var(--emp)"><div class="lbl">Empenhado</div><div class="val" id="kEmp">–</div><div class="det" id="kEmpDet"></div></div>
   <div class="card tile acc" style="--c:var(--liq)"><div class="lbl">Liquidado</div><div class="val" id="kLiq">–</div><div class="det" id="kLiqDet"></div></div>
@@ -282,7 +303,7 @@ footer a{color:inherit}
 
   <h2>Nível 1 · Visão executiva</h2>
   <div class="grid kpis">
-    <div class="card tile hero"><div class="lbl">Taxa de liquidação (liquidado ÷ empenhado)</div><div class="val" id="eTaxa">–</div><div class="det" id="eTaxaDet"></div></div>
+    <div class="card tile hero"><div class="lbl">Taxa de liquidação (liquidado ÷ empenhado)</div><div class="gauge" id="geTaxa"></div><div class="val" id="eTaxa" hidden>–</div><div class="det" id="eTaxaDet"></div></div>
     <div class="card tile acc" style="--c:var(--emp)"><div class="lbl">Empenhado</div><div class="val" id="eEmp">–</div><div class="det" id="eEmpDet"></div></div>
     <div class="card tile acc" style="--c:var(--liq)"><div class="lbl">Liquidado</div><div class="val" id="eLiq">–</div><div class="det" id="eLiqDet"></div></div>
     <div class="card tile acc" style="--c:var(--pago)"><div class="lbl">Pago</div><div class="val" id="ePago">–</div><div class="det" id="ePagoDet"></div></div>
@@ -522,12 +543,20 @@ function segbar(host,parts){
     x+=w+2;});
 }
 
+
+function gauge(host,v,color){host.textContent='';const W=200,H=112,cx=100,cy=100,r=82,sw=20;
+  const svg=el('svg',{width:W,height:H,role:'img','aria-label':pct(v)},host);
+  const arc=(a0,a1)=>{const p=a=>[cx+r*Math.cos(Math.PI*(1-a)),cy-r*Math.sin(Math.PI*(1-a))];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0},${y0}A${r},${r} 0 0 1 ${x1},${y1}`;};
+  el('path',{d:arc(0,1),fill:'none',stroke:css('--grid'),'stroke-width':sw},svg);
+  const f=Math.max(0,Math.min(1,isFinite(v)?v:0));if(f>0)el('path',{d:arc(0,f),fill:'none',stroke:color,'stroke-width':sw},svg);
+  const t=txt(svg,cx,cy-8,pct(v),{'text-anchor':'middle',class:'gv'});
+  txt(svg,cx-r,cy+12,'0%',{'text-anchor':'middle',class:'gs'});txt(svg,cx+r,cy+12,'100%',{'text-anchor':'middle',class:'gs'});}
 // ---------- KPIs ----------
 function setDelta(id,cur,prev,label){const e=$(id);e.textContent='';if(prev==null||!prev){return;}
   const d=(cur-prev)/prev;const s=document.createElement('span');s.className='delta '+(d>=0?'up':'down');s.textContent=(d>=0?'▲ +':'▼ ')+pct(d).replace('-','−');e.appendChild(s);e.appendChild(document.createTextNode(' vs '+label));}
 function kpis(){
   const rows=O.filter(r=>fO(r));const da=sum(rows,'da'),liq=sum(rows,'liq'),pago=sum(rows,'pago'),emp=sum(rows,'emp'),di=sum(rows,'di');
-  $('kTaxa').textContent=pct(liq/da);
+  $('kTaxa').textContent=pct(liq/da);gauge($('gTaxa'),liq/da,css('--liq'));
   $('kTaxaDet').textContent='Pago ÷ dotação: '+pct(pago/da)+(st.ano==='2026'||st.ano==='*'?' · 2026 parcial':'');
   $('kDot').textContent=mi(da);$('kDotDet').textContent='Dotação inicial: '+mi(di)+' ('+(da>=di?'+':'')+pct((da-di)/di)+')';
   $('kLiq').textContent=mi(liq);$('kPago').textContent=mi(pago);$('kEmp').textContent=mi(emp);$('kAPagar').textContent=mi(liq-pago);
@@ -651,7 +680,7 @@ function ebCharts(){
   eSync();
   const CE=css('--emp'),CL=css('--liq'),CP=css('--pago');
   const rows=EB.filter(r=>fEB(r));const emp=sum(rows,'emp'),liq=sum(rows,'liq'),pago=sum(rows,'pago');
-  $('eTaxa').textContent=pct(liq/emp);$('eTaxaDet').textContent='Pago ÷ empenhado: '+pct(pago/emp)+(est.ano==='2026'||est.ano==='*'?' · 2026 até nov':'');
+  $('eTaxa').textContent=pct(liq/emp);gauge($('geTaxa'),liq/emp,CL);$('eTaxaDet').textContent='Pago ÷ empenhado: '+pct(pago/emp)+(est.ano==='2026'||est.ano==='*'?' · 2026 até nov':'');
   $('eEmp').textContent=mi(emp);$('eLiq').textContent=mi(liq);$('ePago').textContent=mi(pago);$('eRPI').textContent=mi(emp-pago);
   ['eEmpDet','eLiqDet','ePagoDet'].forEach(id=>$(id).textContent='');
   if(est.ano!=='*'&&+est.ano>2022){const pv=EB.filter(r=>r.ano==+est.ano-1&&fEB(r,true));const lb=String(+est.ano-1);
@@ -712,6 +741,8 @@ function prodCharts(){
   const tb2=t2.tBodies[0];tb2.textContent='';RGH.forEach(([a,cu,iv])=>{const rr=EB.filter(r=>r.ano===a);const r=tb2.insertRow();
     [a,cu,nf1.format(sum(rr.filter(x=>x.cat==='Custeio'),'emp')/1e6),iv,nf1.format(sum(rr.filter(x=>x.cat==='Investimento'),'emp')/1e6)].forEach((v,i)=>{const c=r.insertCell();c.textContent=String(v);if(i)c.className='n';});});
 }
+
+document.addEventListener('click',e=>{const tr=e.target.closest('tbody tr');if(tr&&tr.closest('.tbl-wrap'))tr.classList.toggle('sel');});
 
 const TITLES={inicio:'Início',unb:'Recursos da UnB – UO 26393',ebserh:'Recursos da EBSERH – UG 155009',contexto:'Relatórios de Gestão e produção',fontes:'Fontes e método'};
 let cur='inicio';
