@@ -280,7 +280,10 @@ footer a{color:inherit}
   <div class="card"><h3>Liquidado por ação orçamentária</h3><p class="cs" id="csAcao">R$ milhões</p>
     <div class="chart" id="cAcao"></div></div>
   <div class="card"><h3>Composição por fonte de recursos</h3><p class="cs">Participação no valor liquidado</p>
-    <div class="chart" id="cFonte"></div><div class="legend" id="lgFonte" style="margin-top:10px"></div></div>
+    <div class="chart" id="cFonte"></div><div class="legend" id="lgFonte" style="margin-top:10px"></div>
+    <p class="cs" style="margin-top:10px"><b>Tesouro – Recursos Livres</b> (fontes 100/1000): impostos em geral, sem destino obrigatório. <b>Previdência do Servidor</b> (169, 1056 e 3056): recurso vinculado, só paga aposentadorias e pensões (ação 0181). <b>Seguridade Social</b> (151/1001): recursos livres da seguridade, usados em valores pequenos. Em 2023 os códigos de fonte mudaram; o painel agrupa os antigos com os novos.</p>
+    <div class="tbl-wrap" style="max-height:none;margin-top:8px"><table id="tblFonte"><thead></thead><tbody></tbody></table></div>
+    <p class="cs" style="margin-top:6px">Valor liquidado em R$ milhões, por ano · respeita os filtros de ação e categoria · o ano filtrado fica marcado</p></div>
   <div class="card"><h3>Força de trabalho e custo médio</h3><p class="cs">Servidores efetivos lotados no HUB (dez de cada ano; 2026 = set) e custo médio anual da ação 20TP por servidor</p>
     <div class="grid g2" style="gap:10px"><div><div class="cs" style="margin:0 0 4px">Servidores efetivos</div><div class="chart" id="cServ"></div></div><div><div class="cs" style="margin:0 0 4px">Custo médio anual (R$ mil)</div><div class="chart" id="cCusto"></div></div></div></div>
 </div>
@@ -633,6 +636,14 @@ function charts(){
   // fonte
   const fparts=FONTES.map((f,i)=>({name:f,color:[css('--f1'),css('--f2'),css('--f3')][i],ink:i===0?'#ffffff':'#0b0b0b',value:sum(rows.filter(r=>r.fg===f),'liq')}));
   segbar($('cFonte'),fparts);legend('lgFonte',fparts.filter(p=>p.value>0).map(p=>({name:p.name+' · '+mi(p.value),color:p.color})),'rect');
+
+  // tabela de fontes por ano
+  { const t=$('tblFonte');t.tHead.textContent='';const h=t.tHead.insertRow();
+    ['Ano','Tesouro','Previdência (RPPS)','Seguridade','Total','% Tesouro'].forEach((l,i)=>{const c=document.createElement('th');c.textContent=l;if(i)c.className='n';h.appendChild(c);});
+    const tb=t.tBodies[0];tb.textContent='';
+    ANOS.forEach(a=>{const rr=O.filter(r=>r.ano===a&&fO(r,true));const v=FONTES.map(f=>sum(rr.filter(r=>r.fg===f),'liq'));const tot=v[0]+v[1]+v[2];
+      const row=tb.insertRow();if(st.ano!=='*'&&+st.ano===a)row.className='sel';
+      [a===2026?'2026*':String(a),nf1.format(v[0]/1e6),nf1.format(v[1]/1e6),nf1.format(v[2]/1e6),nf1.format(tot/1e6),pct(v[0]/tot)].forEach((x,i)=>{const c=row.insertCell();c.textContent=x;if(i)c.className='n';});}); }
   // servidores
   const sv=ANOS.map(a=>SERV[a].efet);columns($('cServ'),{cats:cats,series:[{name:'Servidores efetivos',color:CU,values:sv}],fmtAxis:v=>nf0.format(v),fmtVal:v=>nf0.format(v),highlight:hl,height:200});
   const cu=ANOS.map(a=>sum(O.filter(r=>r.ano===a&&r.acao==='20TP'),'liq')/SERV[a].efet/1000);
